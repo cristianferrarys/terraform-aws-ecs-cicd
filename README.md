@@ -163,6 +163,30 @@ artifacts:
 
 `REPOSITORY_URI` lo inyecta CodeBuild automáticamente.
 
+## Pruebas locales con Floci
+
+[Floci](https://github.com/floci-io/floci) es un emulador de AWS gratuito y de código abierto que corre en Docker. Sirve para validar que la infraestructura se aplica sin una cuenta de AWS y sin costo.
+
+```bash
+make local-up       # levanta Floci en localhost:4566
+make local-apply    # terraform apply contra el emulador (workspace "local")
+make local-down     # detiene Floci y borra el estado local
+make local-test     # ciclo completo: up + apply + down
+```
+
+Cómo funciona:
+
+- `local/tf.sh` copia `local/floci_override.tf.tpl` como `floci_override.tf` en la raíz durante la ejecución y lo borra al terminar. Ese override reemplaza el backend S3 por uno local en `local/.state/` y apunta el provider a Floci.
+- Usa un `TF_DATA_DIR` propio (`local/.terraform`), así que no interfiere con el `init` del backend real.
+- Los valores falsos están en `local/floci.tfvars`.
+
+Limitaciones:
+
+- ECS, ECR y CodeBuild corren con Docker real. El ALB y CodePipeline son simulados.
+- CodeStar Connections no está emulado, así que el pipeline se crea pero el paso Source no se ejecuta.
+- `terraform destroy` falla al borrar el proyecto de CodeBuild por un bug de Floci. Usá `make local-down`: el estado vive en memoria.
+- Montar `/var/run/docker.sock` equivale a dar acceso root al host. Usalo solo en tu máquina.
+
 ## Comandos útiles
 
 ```bash

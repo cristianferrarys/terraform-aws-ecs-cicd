@@ -1,0 +1,13 @@
+services:
+  floci:
+    image: floci/floci:2.6.0
+    container_name: floci
+    ports:
+      - "127.0.0.1:4566:4566"
+    # Docker-backed services (ECS, ECR, CodeBuild) launch real containers.
+    # Mounting the socket is root-equivalent on the host: local use only.
+    user: root
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      FLOCI_STORAGE_MODE: memory
