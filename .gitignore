@@ -17,6 +17,10 @@ override.tf.json
 !*.tfvars.example
 backend.hcl
 
+# Floci local emulator: fake values are committed, state is not.
+!local/floci.tfvars
+local/.state/
+
 # Editors / OS
 .idea/
 .vscode/
