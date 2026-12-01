@@ -169,10 +169,14 @@ artifacts:
 
 ```bash
 make local-up       # levanta Floci en localhost:4566
-make local-apply    # terraform apply contra el emulador (workspace "local")
-make local-down     # detiene Floci y borra el estado local
+make local-apply    # terraform apply contra el emulador (workspace "sandbox")
+make local-push     # construye local/sample-app, la sube al ECR y redespliega el servicio
+make local-check    # muestra desired/running del servicio y le hace un curl a la task
+make local-down     # detiene Floci y borra el estado, los contenedores y las imágenes
 make local-test     # ciclo completo: up + apply + down
 ```
+
+Después de `make local-push`, ECS levanta la task como un contenedor Docker real (`floci-aws-ecs-*-sandbox-task`) que responde en el puerto 8000.
 
 Cómo funciona:
 
@@ -185,6 +189,8 @@ Limitaciones:
 - ECS, ECR y CodeBuild corren con Docker real. El ALB y CodePipeline son simulados.
 - CodeStar Connections no está emulado, así que el pipeline se crea pero el paso Source no se ejecuta.
 - `terraform destroy` falla al borrar el proyecto de CodeBuild por un bug de Floci. Usá `make local-down`: el estado vive en memoria.
+- El workspace se llama `sandbox` y no `local` porque el ECR de Floci falla al subir el tag `latest` a un repositorio llamado `local`.
+- El primer `docker push` puede fallar mientras Floci arranca el registry; `make local-push` reintenta solo.
 - Montar `/var/run/docker.sock` equivale a dar acceso root al host. Usalo solo en tu máquina.
 
 ## Comandos útiles
