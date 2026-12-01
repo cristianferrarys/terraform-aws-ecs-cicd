@@ -12,9 +12,9 @@ local-up: ## Start Floci and wait until it answers
 	done; echo "Floci did not become ready" >&2; exit 1
 
 local-down: ## Stop Floci and drop local state
-	$(COMPOSE) down -v
-	@# Floci starts the ECR registry sidecar outside compose.
+	@# Floci starts the ECR registry sidecar outside compose, attached to its network.
 	-docker rm -f floci-aws-ecr-registry >/dev/null 2>&1
+	$(COMPOSE) down -v
 	rm -rf local/.state
 
 local-init:
