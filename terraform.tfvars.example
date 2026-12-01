@@ -1,0 +1,19 @@
+region      = "us-west-2"
+aws_profile = "my-aws-profile"
+
+# Create the connection in the AWS console (Developer Tools > Connections)
+# and authorize it against GitHub before running apply.
+codestar_connection_arn = "arn:aws:codeconnections:us-west-2:123456789012:connection/00000000-0000-0000-0000-000000000000"
+
+# One entry per Terraform workspace.
+environments = {
+  dev = {
+    github_repo = "your-user/your-app"
+    branch      = "develop"
+  }
+  prod = {
+    github_repo   = "your-user/your-app"
+    branch        = "main"
+    desired_count = 2
+  }
+}

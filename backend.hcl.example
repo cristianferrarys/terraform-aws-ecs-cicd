@@ -1,0 +1,5 @@
+bucket         = "my-terraform-state-bucket"
+key            = "ecs-cicd/terraform.tfstate"
+region         = "us-west-2"
+dynamodb_table = "terraform-locks"
+encrypt        = true

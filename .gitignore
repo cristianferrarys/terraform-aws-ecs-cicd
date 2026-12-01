@@ -1,0 +1,23 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Real values stay local; only the .example files are committed.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+backend.hcl
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
